@@ -4,6 +4,14 @@
 
 Install dependencies with `npm ci` and run `npm run dev`. Open http://localhost:3000. With no Supabase credentials, the development-only demo entry point seeds a fictional company into a local PGlite database. Seed data, documents and any workspaces created in demo mode persist in `.reconflow/`. Use `RECONFLOW_DEMO_DIR` to choose a different local directory. Keep that directory backed up if the demo data matters.
 
+## Current hosted project
+
+The existing ReconFlow Supabase project (`ybebxsfhfuyntqlngrgd`, region `eu-west-1`) was linked and configured on 26 Dec 2026. All nine migrations were applied using the official CLI after confirming the public schema was empty. The database has 34 public tables protected by row-level security, 17 operational RPC/helper functions, and the private `reconflow-documents` bucket with three storage policies.
+
+The local app uses a public publishable API key in the ignored `.env.local` file. Demo mode is disabled for the connected app. Password-based sign-in, browser session persistence, onboarding access, logout, tenant isolation, and transactional loss/invoice calculations were verified on the hosted project with temporary or rolled-back test records.
+
+**Application URL:** http://127.0.0.1:3000. Create your first real authenticated user and organization through the application's signup and onboarding screens. Hosted email confirmation delivery, private file upload/download and production application hosting remain to be exercised with real accounts and deployment settings.
+
 ## Hosted Supabase setup
 
 1. Create a Supabase project under your organization. The ReconFlow GitHub repository is `nishantsingh-7417/ReconFlow`.
@@ -17,7 +25,7 @@ Install dependencies with `npm ci` and run `npm run dev`. Open http://localhost:
 6. Deploy the Next.js app to a Node.js-compatible host. Use `npm start` for a standalone Node deployment. HTTPS is required for the secure production session cookie.
 7. Verify signup, confirmation email, login, password recovery, invitation acceptance, role changes, organization switching, tenant isolation and private document access with multiple real test accounts before onboarding production users.
 
-The build script uses Webpack because the development environment's Turbopack production CSS worker could not bind to a local port. The locally verified database uses the same operational SQL as hosted Supabase. Supabase Auth, hosted Storage, storage-specific policies, email delivery and deployment have not been exercised because no project credentials were supplied.
+The build script uses Webpack because the development environment's Turbopack production CSS worker could not bind to a local port. The local and hosted databases use the same operational SQL. Hosted Auth login and the schema, RLS and storage policy installation were verified. Real email delivery, hosted Storage operation tests and a public application deployment are pending.
 
 ## Supabase CLI access and migration deployment
 

@@ -13,9 +13,9 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), then select **Open demo workspace**. The local development environment provides a clearly labeled fictional Punjab Knitwear Industries organization when Supabase is unavailable. Its PostgreSQL-compatible PGlite database persists under `.reconflow/`. Create a separate organization from the demo banner for a clean workflow.
+Open [http://localhost:3000](http://localhost:3000). With Supabase configured, create an authenticated account and company workspace. Otherwise, choose **Open demo workspace** to use the fictional Punjab Knitwear Industries organization. Its PostgreSQL-compatible PGlite database persists under `.reconflow/`.
 
-For an authenticated Supabase deployment, copy `.env.example` to `.env.local`, enter your project's public URL and anon/publishable key, set `RECONFLOW_DEMO_MODE=false`, and apply the SQL migrations in order. See [deployment](docs/deployment.md).
+The existing hosted ReconFlow project is linked and its nine migrations have been applied. Local Supabase credentials belong in the ignored `.env.local` file with `RECONFLOW_DEMO_MODE=false`. For another environment, use the project URL and public publishable key. See [deployment](docs/deployment.md).
 
 ## Try the reconciliation workflow
 

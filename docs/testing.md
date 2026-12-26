@@ -14,4 +14,4 @@ npm run test:e2e
 npm run build
 ```
 
-Hosted Supabase integration tests remain outstanding until a project is available. PGlite tests verify the shared migration SQL and direct authenticated-role RLS locally. They do not exercise the Supabase mail provider or object storage service.
+Hosted Supabase verification was performed on 26 Dec 2026: all nine migrations, 34 RLS-enabled application tables, private document bucket and policies, confirmed-user password authentication, browser session persistence, authenticated onboarding, logout and tenant access denial. Hosted PostgreSQL also verified both partial receipt allocations and the requested loss and invoice exposure values in an intentionally rolled-back transaction. The synthetic Auth account was removed. The existing PGlite suite covers the shared migrations and business logic. Actual hosted email delivery and private document upload/download remain pending.

@@ -5,7 +5,7 @@
 - Initialized an empty workspace with npm and Git, strict TypeScript, Next.js App Router, Tailwind, Geist, shadcn-compatible components, responsive shell and an active navigation structure.
 - Built Supabase SSR login, signup, verification callback, password reset, organization onboarding, organization switching, invitation acceptance and profile update routes.
 - Built isolated local demo with persistent PostgreSQL-compatible storage and a fictional seed.
-- Hosted Supabase credentials have not been supplied, so hosted authentication, email delivery and Storage remain unverified.
+- Linked the existing hosted ReconFlow project, applied all nine migrations, configured Auth and set the ignored local environment to use the public publishable key. Hosted Auth login, session persistence, logout and onboarding were verified. Real email confirmation delivery and file upload/download remain pending.
 
 ## Phase 2 — Master data
 
@@ -35,7 +35,7 @@
 ## Phase 7 — Readiness
 
 - Local PostgreSQL-compatible RLS/role/immutability tests and real browser workflow. Added strict schema validation, finite-decimal guards, organization-prefixed private storage, and dependency overrides for patched ExcelJS transitive packages.
-- Deployment documentation is available. Production service configuration and verification, high-volume performance, full audit coverage, complete accessibility review, and missing modules listed above remain before production rollout.
+- Deployment documentation is available. Hosted database and Auth are configured. Public application deployment, email delivery, high-volume performance, hosted file upload/download, full audit coverage, complete accessibility review, and missing modules listed above remain before production rollout.
 
 ## Verification results
 
@@ -45,6 +45,15 @@
 - The dependency installation audit reported zero vulnerabilities after patched transitive dependency overrides.
 - The production build passed with Webpack.
 - Restarted the local development server at http://127.0.0.1:3000 and migrated the persistent demo database. It contains 12 fictional vendors, 20 materials, 50 job orders, 20 rate agreements, and two duplicate-invoice examples. Early browser verification also created two separate E2E organizations; subsequent tests use an isolated temporary database.
+
+## Hosted Supabase verification (26 Dec 2026)
+
+- The active project is `ybebxsfhfuyntqlngrgd` (ReconFlow).
+- All nine migrations applied successfully to the verified empty schema.
+- Verified 34 application tables and RLS on all 34, 17 operational RPC/helper functions, and private document storage configuration with three storage policies.
+- Hosted email authentication, real browser login, session reload, onboarding and logout passed using a temporary confirmed account. The account was removed.
+- Hosted PostgreSQL workflow verified two receipt allocations, 30 kg excess loss, ₹10,500 potential material loss exposure, ₹3,600 potential invoice overbilling and tenant denial. All temporary business records were rolled back.
+- The application now uses the real hosted project via the ignored local environment file. Demo data was not deployed.
 
 ## Technical decisions
 
